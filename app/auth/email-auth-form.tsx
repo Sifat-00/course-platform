@@ -110,7 +110,7 @@ export function EmailAuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   }
 
   return (
-    <form className={styles.emailForm} onSubmit={submit} aria-busy={pending}>
+    <form method="post" className={styles.emailForm} onSubmit={submit} aria-busy={pending}>
       {verificationEmail ? (
         <>
           <p className={styles.status}>Enter the verification code sent to {verificationEmail}, or request a new one.</p>

@@ -57,7 +57,7 @@
 @theme inline {
   --color-background: var(--color-canvas);
   --color-foreground: var(--color-text);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-geist-sans);
   --font-mono: "Courier New", monospace;
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
