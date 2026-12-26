@@ -6,7 +6,6 @@ import { Suspense } from "react";
 import {
   ArrowRight,
   Bell,
-  Bookmark,
   BookOpen,
   ChartNoAxesColumnIncreasing,
   CheckCircle2,
@@ -14,7 +13,6 @@ import {
   LayoutDashboard,
   Library,
   Search,
-  Settings,
   UserRound,
 } from "lucide-react";
 import { courses } from "@/components/course-grid";
@@ -64,8 +62,6 @@ async function StudentDashboard() {
             <a href="#my-courses"><BookOpen />My Courses</a>
             <Link href="/courses"><Library />Library</Link>
             <a href="#progress"><ChartNoAxesColumnIncreasing />Progress</a>
-            <a href="#bookmarks"><Bookmark />Bookmarks</a>
-            <a className={styles.settingsLink} href="#settings"><Settings />Settings</a>
           </nav>
           <div className={styles.sidebarAccount}>
             <span className={styles.accountAvatar}>{user.name?.slice(0, 1).toUpperCase() || "S"}</span>
@@ -88,7 +84,7 @@ async function StudentDashboard() {
           <div className={styles.dashboardBody}>
             <header className={styles.welcome}>
               <h1>{user.name ? `Welcome, ${user.name}` : "Welcome back"}</h1>
-              <p>Continue your learning journey and keep building new skills.</p>
+              <p>Demo dashboard. Study statistics and course progress are sample data.</p>
             </header>
 
             <section className={styles.stats} id="progress" aria-label="Learning statistics">
@@ -99,13 +95,13 @@ async function StudentDashboard() {
 
             <section className={styles.courses} id="my-courses" aria-labelledby="continue-heading">
               <div className={styles.sectionHeading}>
-                <h2 id="continue-heading">Continue Learning</h2>
+                <h2 id="continue-heading">Sample Courses</h2>
                 <Link href="/courses">View All Courses <ArrowRight /></Link>
               </div>
               <div className={styles.courseGrid}>
                 {dashboardCourses.map((course) => (
                   <article className={styles.courseCard} key={course.slug}>
-                    <Link className={styles.courseCover} href={`/courses#${course.slug}`} aria-label={`Continue ${course.title}`}>
+                    <Link className={styles.courseCover} href={`/courses#${course.slug}`} aria-label={`View ${course.title} in the catalog`}>
                       <Image src={course.image} alt="" fill sizes="(max-width: 760px) 100vw, 30vw" />
                     </Link>
                     <div className={styles.courseInfo}>
@@ -117,7 +113,6 @@ async function StudentDashboard() {
                       <div className={styles.progressRow}>
                         <progress aria-label={`Progress for ${course.title}`} value={course.progress} max={100} />
                         <span>{course.progress}%</span>
-                        <Link className={styles.playButton} href={`/courses#${course.slug}`} aria-label={`Continue ${course.title}`}><span /></Link>
                       </div>
                     </div>
                   </article>

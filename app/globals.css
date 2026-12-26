@@ -250,17 +250,18 @@ h1 span { background: linear-gradient(95deg, #f2faef 3%, #c9f4b6 56%, var(--land
 .testimonial-heading h2 { margin: 0 0 12px; font-size: clamp(30px, 4vw, 44px); line-height: 1.08; letter-spacing: -.055em; font-weight: 520; }
 .testimonial-heading > p:last-child { margin: 0; color: var(--color-text-muted); font-size: 13px; line-height: 1.7; }
 .testimonial-marquee { position: relative; display: flex; flex-direction: column; gap: 12px; }
-.testimonial-marquee::before, .testimonial-marquee::after { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; width: clamp(30px, 9vw, 150px); pointer-events: none; }
-.testimonial-marquee::before { left: 0; background: linear-gradient(90deg, var(--color-canvas), transparent); }
-.testimonial-marquee::after { right: 0; background: linear-gradient(270deg, var(--color-canvas), transparent); }
-.marquee-viewport { overflow: hidden; width: 100%; }
-.marquee-track { display: flex; width: max-content; animation: learner-marquee var(--duration, 32s) linear infinite; }
+.marquee-viewport { position: relative; overflow: hidden; width: fit-content; max-width: 100%; margin-inline: auto; }
+.marquee-viewport::before, .marquee-viewport::after { content: ""; position: absolute; z-index: 2; top: 0; bottom: 0; width: clamp(30px, 9vw, 150px); pointer-events: none; }
+.marquee-viewport::before { left: 0; background: linear-gradient(90deg, var(--color-canvas), transparent); }
+.marquee-viewport::after { right: 0; background: linear-gradient(270deg, var(--color-canvas), transparent); }
+.marquee-track { position: relative; display: flex; width: max-content; animation: learner-marquee var(--duration, 32s) linear infinite; }
 .marquee-group { display: flex; flex: none; gap: 12px; padding-right: 12px; }
+.marquee-group + .marquee-group { position: absolute; top: 0; left: 100%; width: 100%; height: 100%; }
 .marquee-reverse { animation-direction: reverse; }
 .marquee-pause-on-hover:hover .marquee-track { animation-play-state: paused; }
-@keyframes learner-marquee { to { transform: translateX(-50%); } }
+@keyframes learner-marquee { to { transform: translateX(-100%); } }
 @media (max-width: 640px) { .testimonial-section { padding-top: 72px; }.testimonial-heading { margin-bottom: 24px; }.testimonial-marquee { gap: 10px; }.marquee-group { gap: 10px; padding-right: 10px; } }
-@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; }.marquee-viewport { overflow-x: auto; } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; }.marquee-viewport { overflow-x: auto; }.marquee-group + .marquee-group { display: none; } }
 
 .dark {
   --background: oklch(0.145 0 0);

@@ -83,13 +83,6 @@
   flex: none;
 }
 
-.settingsLink {
-  margin-top: 24px;
-  padding-top: 22px !important;
-  border-top: 1px solid rgba(102, 194, 117, .11);
-  border-radius: 0 0 8px 8px !important;
-}
-
 .sidebarAccount {
   display: flex;
   align-items: center;
@@ -230,8 +223,6 @@
 .courseMeta svg { width: 15px; height: 15px; }
 .progressRow { display: flex; align-items: center; gap: 11px; margin-top: 15px; color: #9bb29f; font-size: 11px; }
 .progressRow progress { width: 100%; min-width: 0; height: 7px; accent-color: #71d68d; }
-.playButton { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; background: #124b29; }
-.playButton span { width: 0; height: 0; margin-left: 2px; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 6px solid #b2f4be; }
 
 @media (max-width: 760px) {
   .page { padding: 0; }
@@ -240,8 +231,7 @@
   .brand { margin: 0 5px 10px; }
   .nav { display: flex; gap: 3px; overflow-x: auto; }
   .nav a { flex: none; padding-inline: 8px; }
-  .settingsLink { margin: 0; padding-top: 7px !important; border-top: 0; border-radius: 8px !important; }
-  .sidebarAccount { display: none; }
+  .sidebarAccount { margin: 10px 0 0; padding: 10px 0 0; }
   .topbar { min-height: 45px; padding: 8px 12px; }
   .dashboardBody { padding: 23px 12px; }
   .stats { gap: 8px; }

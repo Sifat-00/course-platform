@@ -20,7 +20,7 @@ export default function SignInPage() {
         <div className={styles.form}>
           <div className={styles.welcomeIcon} aria-hidden="true"><Sparkles /></div>
           <h1 id="sign-in-title">Welcome to Forma <span aria-hidden="true">✦</span></h1>
-          <p className={styles.intro}>Sign in to continue learning and keep your course progress together.</p>
+          <p className={styles.intro}>Sign in to access your Forma account.</p>
           {auth ? (
             <>
               <EmailAuthForm mode="sign-in" />

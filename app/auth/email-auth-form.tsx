@@ -25,7 +25,7 @@ export function EmailAuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
     const email = String(fields.get("email") ?? "").trim();
     const password = String(fields.get("password") ?? "");
     const consent = fields.get("emailConsent") === "on";
-    if (isSignup && !consent) {
+    if (isSignup && !verificationEmail && !consent) {
       setConsentError(true);
       return;
     }
@@ -56,11 +56,16 @@ export function EmailAuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
           callbackURL: new URL("/dashboard", window.location.origin).href,
         });
         if (error) throw error;
-        if (data?.token) {
-          router.replace("/dashboard");
-          router.refresh();
+        const { error: verificationError } = await authClient.emailOtp.sendVerificationOtp({
+          email,
+          type: "email-verification",
+        });
+        if (data?.token) await authClient.signOut();
+        setVerificationEmail(email);
+        if (verificationError) {
+          setError("Your account was created, but the code could not be sent. Check Neon Auth email verification settings, then try sending a new code.");
         } else {
-          setVerificationEmail(email);
+          setNotice("Check your inbox for a verification code. Sign in after verifying your email.");
         }
       } else {
         const { error } = await authClient.signIn.email({ email, password });

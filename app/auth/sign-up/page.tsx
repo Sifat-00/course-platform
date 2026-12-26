@@ -20,7 +20,7 @@ export default function SignUpPage() {
         <div className={styles.form}>
           <div className={styles.welcomeIcon} aria-hidden="true"><Sparkles /></div>
           <h1 id="sign-up-title">Welcome to Forma <span aria-hidden="true">✦</span></h1>
-          <p className={styles.intro}>Create your account to save your progress and pick up where you left off.</p>
+          <p className={styles.intro}>Create your account to access the Forma dashboard.</p>
           {auth ? (
             <>
               <EmailAuthForm mode="sign-up" />
