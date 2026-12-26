@@ -49,8 +49,18 @@ export default function Home() {
 
 async function GuestLanding() {
   if (auth) {
-    const { data } = await auth.getSession();
-    if (data?.user) redirect("/dashboard");
+    try {
+      let timeoutId: ReturnType<typeof setTimeout> | undefined;
+      const sessionRequest = auth.getSession();
+      const timeout = new Promise<null>((resolve) => {
+        timeoutId = setTimeout(() => resolve(null), 1500);
+      });
+      const result = await Promise.race([sessionRequest, timeout]);
+      if (timeoutId) clearTimeout(timeoutId);
+      if (result?.data?.user) redirect("/dashboard");
+    } catch {
+      // Keep the public landing page available if the auth service fails.
+    }
   }
 
   return (

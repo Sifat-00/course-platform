@@ -56,15 +56,27 @@ export function EmailAuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
           callbackURL: new URL("/dashboard", window.location.origin).href,
         });
         if (error) throw error;
-        const { error: verificationError } = await authClient.emailOtp.sendVerificationOtp({
-          email,
-          type: "email-verification",
-        });
-        if (data?.token) await authClient.signOut();
         setVerificationEmail(email);
-        if (verificationError) {
-          setError("Your account was created, but the code could not be sent. Check Neon Auth email verification settings, then try sending a new code.");
-        } else {
+        let verificationErrorMessage: string | null = null;
+        try {
+          const result = await authClient.emailOtp.sendVerificationOtp({
+            email,
+            type: "email-verification",
+          });
+          verificationErrorMessage = result.error?.message ?? null;
+        } catch (failure) {
+          verificationErrorMessage = failure instanceof Error ? failure.message : "Verification code request failed.";
+        }
+        if (data?.token) {
+          try {
+            await authClient.signOut();
+          } catch {
+            setNotice("Your account was created. Verify your email before signing in.");
+          }
+        }
+        if (verificationErrorMessage) {
+          setError(`Your account was created, but the code could not be sent. ${verificationErrorMessage} You can try sending a new code.`);
+        } else if (!notice) {
           setNotice("Check your inbox for a verification code. Sign in after verifying your email.");
         }
       } else {
