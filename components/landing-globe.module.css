@@ -1,0 +1,43 @@
+.stage {
+  position: relative;
+  width: min(100%, 1180px);
+  height: clamp(260px, 48vw, 515px);
+  margin-inline: auto;
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 95%, #010503 38%, #030907 54%, transparent 76%);
+  mask-image: linear-gradient(to bottom, transparent, #000 8%, #000 80%, transparent);
+}
+
+.heroStage {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: clamp(760px, 72vw, 980px);
+  margin: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent, #000 5%, #000 77%, transparent);
+}
+
+.heroStage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 40% 36% at 50% 61%, rgba(5, 10, 6, .92), transparent 100%);
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 720px) {
+  .heroStage {
+    top: 55px;
+    height: 690px;
+  }
+}
