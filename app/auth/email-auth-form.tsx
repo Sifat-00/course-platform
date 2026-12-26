@@ -57,6 +57,7 @@ export function EmailAuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
         });
         if (error) throw error;
         setVerificationEmail(email);
+        let signOutFailed = false;
         let verificationErrorMessage: string | null = null;
         try {
           const result = await authClient.emailOtp.sendVerificationOtp({
@@ -71,13 +72,15 @@ export function EmailAuthForm({ mode }: { mode: "sign-in" | "sign-up" }) {
           try {
             await authClient.signOut();
           } catch {
-            setNotice("Your account was created. Verify your email before signing in.");
+            signOutFailed = true;
           }
         }
         if (verificationErrorMessage) {
           setError(`Your account was created, but the code could not be sent. ${verificationErrorMessage} You can try sending a new code.`);
-        } else if (!notice) {
-          setNotice("Check your inbox for a verification code. Sign in after verifying your email.");
+        } else {
+          setNotice(signOutFailed
+            ? "Your account was created. Verify your email before signing in."
+            : "Check your inbox for a verification code. Sign in after verifying your email.");
         }
       } else {
         const { error } = await authClient.signIn.email({ email, password });
